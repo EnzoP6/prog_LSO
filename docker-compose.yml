@@ -1,0 +1,11 @@
+services:
+  server:
+    build: ./server
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./logs:/logs
+  client:
+    build: ./client
+    depends_on:
+      - server
